@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Peygamberler Serisi — İslam'ın Işık Yıldızları</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Amiri:ital,wght@0,400;0,700;1,400&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #04080f;
+  --gold: #C9A84C;
+  --gold-l: #E8D08A;
+  --gold-d: #8b6914;
+  --cream: #F5EDD8;
+  --text-m: #a89060;
+  --text-s: #6b5a38;
+
+  /* Peygamber renkleri */
+  --muhammed: #C9A84C;
+  --muhammed-d: #7a5c1a;
+  --isa: #4caf6f;
+  --isa-d: #1a4a2d;
+  --musa: #4a90d9;
+  --musa-d: #1a3a5c;
+  --davud: #9b59b6;
+  --davud-d: #4a1a6b;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--cream);
+  font-family: 'Crimson Pro', serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* ── CANVAS ── */
+#stars-canvas {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+}
+
+/* ── HERO ── */
+.hero {
+  position: relative; z-index: 1;
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: 80px 24px 120px;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 40%, rgba(201,168,76,0.10) 0%, transparent 70%),
+    radial-gradient(ellipse 100% 60% at 50% 100%, rgba(4,8,15,1) 0%, transparent 60%);
+  z-index: 0;
+}
+
+.hero-inner { position: relative; z-index: 2; max-width: 860px; }
+
+.bismillah {
+  font-family: 'Amiri', serif;
+  font-size: clamp(1.6rem, 4vw, 2.8rem);
+  color: var(--gold-l);
+  direction: rtl;
+  line-height: 2;
+  margin-bottom: 24px;
+  opacity: 0;
+  animation: fadeDown 1.2s ease 0.2s forwards;
+  text-shadow: 0 0 60px rgba(201,168,76,0.5);
+}
+
+.hero-eyebrow {
+  font-size: 0.65rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold-d);
+  margin-bottom: 16px;
+  opacity: 0;
+  animation: fadeDown 1.2s ease 0.4s forwards;
+}
+
+.hero-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(2.4rem, 8vw, 6rem);
+  font-weight: 900;
+  line-height: 1.05;
+  background: linear-gradient(135deg, var(--gold-l) 0%, var(--gold) 50%, #fff8e0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 20px;
+  opacity: 0;
+  animation: fadeDown 1.2s ease 0.55s forwards;
+}
+
+.hero-sub {
+  font-size: clamp(1rem, 2.5vw, 1.3rem);
+  color: var(--text-m);
+  font-style: italic;
+  max-width: 600px;
+  margin: 0 auto 48px;
+  line-height: 1.8;
+  opacity: 0;
+  animation: fadeDown 1.2s ease 0.7s forwards;
+}
+
+.hero-ayah {
+  background: rgba(201,168,76,0.06);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 16px;
+  padding: 24px 40px;
+  max-width: 680px;
+  margin: 0 auto 24px;
+  opacity: 0;
+  animation: fadeDown 1.2s ease 0.85s forwards;
+}
+.hero-ayah .ar {
+  font-family: 'Amiri', serif;
+  font-size: 1.5rem;
+  color: var(--gold-l);
+  direction: rtl;
+  line-height: 2.2;
+  margin-bottom: 8px;
+}
+.hero-ayah .tr {
+  font-size: 0.85rem;
+  color: var(--text-m);
+  font-style: italic;
+}
+.hero-ayah .ref {
+  font-size: 0.72rem;
+  color: var(--gold-d);
+  margin-top: 6px;
+}
+
+.scroll-arrow {
+  position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+  z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 6px;
+  color: var(--gold-d); font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase;
+  animation: bounce 2.5s ease infinite;
+}
+.scroll-arrow svg { width: 20px; opacity: 0.6; }
+
+/* ── GRID SECTION ── */
+.grid-section {
+  position: relative; z-index: 1;
+  padding: 100px 24px 120px;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.section-head {
+  text-align: center;
+  margin-bottom: 80px;
+}
+.section-tag {
+  display: inline-block;
+  font-size: 0.62rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid rgba(201,168,76,0.3);
+  padding: 4px 18px;
+  border-radius: 20px;
+  margin-bottom: 16px;
+}
+.section-head h2 {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(1.6rem, 4vw, 2.8rem);
+  color: var(--cream);
+  line-height: 1.2;
+}
+
+/* ── PROPHET CARDS ── */
+.prophets-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+}
+
+@media (max-width: 700px) {
+  .prophets-grid { grid-template-columns: 1fr; }
+}
+
+.prophet-card {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  cursor: pointer;
+  text-decoration: none;
+  display: block;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+.prophet-card.visible {
+  opacity: 1; transform: translateY(0);
+}
+.prophet-card:hover { transform: translateY(-8px); }
+
+/* Arka plan gradient overlay */
+.prophet-card .card-bg {
+  position: absolute; inset: 0; z-index: 0;
+  transition: opacity 0.5s ease;
+}
+.prophet-card:hover .card-bg { opacity: 1.1; }
+
+.card-muhammed .card-bg {
+  background: linear-gradient(135deg, rgba(201,168,76,0.12) 0%, rgba(120,90,20,0.06) 100%);
+  border: 1px solid rgba(201,168,76,0.25);
+  box-shadow: 0 0 60px rgba(201,168,76,0.08), inset 0 1px 0 rgba(201,168,76,0.15);
+}
+.card-isa .card-bg {
+  background: linear-gradient(135deg, rgba(76,175,111,0.12) 0%, rgba(20,80,40,0.06) 100%);
+  border: 1px solid rgba(76,175,111,0.25);
+  box-shadow: 0 0 60px rgba(76,175,111,0.08), inset 0 1px 0 rgba(76,175,111,0.15);
+}
+.card-musa .card-bg {
+  background: linear-gradient(135deg, rgba(74,144,217,0.12) 0%, rgba(20,50,100,0.06) 100%);
+  border: 1px solid rgba(74,144,217,0.25);
+  box-shadow: 0 0 60px rgba(74,144,217,0.08), inset 0 1px 0 rgba(74,144,217,0.15);
+}
+.card-davud .card-bg {
+  background: linear-gradient(135deg, rgba(155,89,182,0.12) 0%, rgba(70,20,100,0.06) 100%);
+  border: 1px solid rgba(155,89,182,0.25);
+  box-shadow: 0 0 60px rgba(155,89,182,0.08), inset 0 1px 0 rgba(155,89,182,0.15);
+}
+
+.card-inner {
+  position: relative; z-index: 1;
+  padding: 40px 36px;
+  min-height: 340px;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+
+/* Büyük Arapça numara arka planda */
+.card-num {
+  position: absolute;
+  top: 16px; right: 24px;
+  font-family: 'Amiri', serif;
+  font-size: 7rem;
+  line-height: 1;
+  opacity: 0.04;
+  color: var(--cream);
+  font-weight: 700;
+  user-select: none;
+  pointer-events: none;
+}
+
+.card-header { }
+.card-icon {
+  font-size: 2.4rem;
+  margin-bottom: 12px;
+  display: block;
+}
+.card-eyebrow {
+  font-size: 0.6rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  display: block;
+}
+.card-muhammed .card-eyebrow { color: var(--muhammed); }
+.card-isa .card-eyebrow { color: var(--isa); }
+.card-musa .card-eyebrow { color: var(--musa); }
+.card-davud .card-eyebrow { color: var(--davud); }
+
+.card-name {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(1.4rem, 3vw, 2.1rem);
+  font-weight: 700;
+  color: var(--cream);
+  margin-bottom: 6px;
+  line-height: 1.1;
+}
+.card-title-ar {
+  font-family: 'Amiri', serif;
+  font-size: 1.1rem;
+  direction: rtl;
+  margin-bottom: 18px;
+  opacity: 0.7;
+}
+.card-muhammed .card-title-ar { color: var(--muhammed); }
+.card-isa .card-title-ar { color: var(--isa); }
+.card-musa .card-title-ar { color: var(--musa); }
+.card-davud .card-title-ar { color: var(--davud); }
+
+.card-desc {
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: #8a7a5a;
+  margin-bottom: 24px;
+  flex: 1;
+}
+
+/* Tags */
+.card-tags {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  margin-bottom: 24px;
+}
+.tag {
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 12px;
+  border: 1px solid;
+}
+.card-muhammed .tag { color: var(--muhammed); border-color: rgba(201,168,76,0.3); background: rgba(201,168,76,0.07); }
+.card-isa .tag { color: var(--isa); border-color: rgba(76,175,111,0.3); background: rgba(76,175,111,0.07); }
+.card-musa .tag { color: var(--musa); border-color: rgba(74,144,217,0.3); background: rgba(74,144,217,0.07); }
+.card-davud .tag { color: var(--davud); border-color: rgba(155,89,182,0.3); background: rgba(155,89,182,0.07); }
+
+/* Stats row */
+.card-stats {
+  display: flex; gap: 20px;
+  margin-bottom: 28px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+.cstat { text-align: center; flex: 1; }
+.cstat-n {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 1.3rem;
+  display: block;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.card-muhammed .cstat-n { color: var(--muhammed); }
+.card-isa .cstat-n { color: var(--isa); }
+.card-musa .cstat-n { color: var(--musa); }
+.card-davud .cstat-n { color: var(--davud); }
+.cstat-l { font-size: 0.6rem; color: #5a4a2a; letter-spacing: 0.1em; text-transform: uppercase; }
+
+/* CTA Button */
+.card-cta {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 10px 22px;
+  border-radius: 30px;
+  border: 1px solid;
+  transition: all 0.3s ease;
+  align-self: flex-start;
+}
+.card-muhammed .card-cta { color: var(--muhammed); border-color: rgba(201,168,76,0.4); }
+.card-isa .card-cta { color: var(--isa); border-color: rgba(76,175,111,0.4); }
+.card-musa .card-cta { color: var(--musa); border-color: rgba(74,144,217,0.4); }
+.card-davud .card-cta { color: var(--davud); border-color: rgba(155,89,182,0.4); }
+
+.card-muhammed:hover .card-cta { background: rgba(201,168,76,0.12); }
+.card-isa:hover .card-cta { background: rgba(76,175,111,0.12); }
+.card-musa:hover .card-cta { background: rgba(74,144,217,0.12); }
+.card-davud:hover .card-cta { background: rgba(155,89,182,0.12); }
+
+.cta-arrow { transition: transform 0.3s; }
+.prophet-card:hover .cta-arrow { transform: translateX(4px); }
+
+/* ── HAKKINDA BANDİ ── */
+.about-band {
+  position: relative; z-index: 1;
+  background: rgba(201,168,76,0.03);
+  border-top: 1px solid rgba(201,168,76,0.1);
+  border-bottom: 1px solid rgba(201,168,76,0.1);
+  padding: 80px 24px;
+  text-align: center;
+}
+.about-band h3 {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(1.2rem, 3vw, 1.8rem);
+  color: var(--gold-l);
+  margin-bottom: 20px;
+}
+.about-band p {
+  max-width: 640px;
+  margin: 0 auto;
+  font-size: 1.05rem;
+  line-height: 1.9;
+  color: var(--text-m);
+  font-style: italic;
+}
+
+/* ── FOOTER ── */
+footer {
+  position: relative; z-index: 1;
+  text-align: center;
+  padding: 60px 24px;
+  border-top: 1px solid rgba(201,168,76,0.1);
+}
+.ft-ar {
+  font-family: 'Amiri', serif;
+  font-size: 1.8rem;
+  color: var(--gold-l);
+  direction: rtl;
+  margin-bottom: 12px;
+}
+footer p { font-size: 0.85rem; color: var(--text-s); margin-top: 8px; line-height: 1.7; }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50%       { transform: translateX(-50%) translateY(10px); }
+}
+
+/* Kart gecikmeli animasyonlar */
+.prophet-card:nth-child(1) { transition-delay: 0.05s; }
+.prophet-card:nth-child(2) { transition-delay: 0.15s; }
+.prophet-card:nth-child(3) { transition-delay: 0.25s; }
+.prophet-card:nth-child(4) { transition-delay: 0.35s; }
+
+/* ── DECORATIVE LINE ── */
+.golden-line {
+  width: 120px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 0 auto 20px;
+}
+
+/* Hover glow efekti */
+.card-muhammed:hover { box-shadow: 0 20px 80px rgba(201,168,76,0.15); }
+.card-isa:hover { box-shadow: 0 20px 80px rgba(76,175,111,0.15); }
+.card-musa:hover { box-shadow: 0 20px 80px rgba(74,144,217,0.15); }
+.card-davud:hover { box-shadow: 0 20px 80px rgba(155,89,182,0.15); }
+</style>
+</head>
+<body>
+
+<canvas id="stars-canvas"></canvas>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+    <p class="hero-eyebrow">İslam Peygamberleri Ansiklopedisi</p>
+    <h1 class="hero-title">Peygamberler<br>Serisi</h1>
+    <p class="hero-sub">Allah'ın insanlığa gönderdiği dört büyük elçinin hayatları, mucizeleri ve ölümsüz mirasları</p>
+    <div class="hero-ayah">
+      <div class="ar">وَمَا أَرْسَلْنَا مِن قَبْلِكَ إِلَّا رِجَالًا نُّوحِي إِلَيْهِمْ</div>
+      <div class="tr">"Senden önce de ancak kendilerine vahyettiğimiz erkekleri elçi gönderdik."</div>
+      <div class="ref">Enbiyâ Sûresi, 7</div>
+    </div>
+  </div>
+
+  <div class="scroll-arrow">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M12 5v14M5 12l7 7 7-7"/>
+    </svg>
+    keşfet
+  </div>
+</section>
+
+<!-- ── PROPHETS GRID ── -->
+<div class="grid-section">
+  <div class="section-head">
+    <div class="section-tag">Dört Büyük Elçi</div>
+    <div class="golden-line"></div>
+    <h2>Bir Peygamber Seç</h2>
+  </div>
+
+  <div class="prophets-grid">
+
+    <!-- Hz. Muhammed -->
+    <a href="https://okul6787-ui.github.io/Hz.muhammed/" class="prophet-card card-muhammed">
+      <div class="card-bg"></div>
+      <div class="card-num">١</div>
+      <div class="card-inner">
+        <div class="card-header">
+          <span class="card-icon">☪️</span>
+          <span class="card-eyebrow">Hâtemü'n-Nebiyyîn</span>
+          <div class="card-name">Hz. Muhammed</div>
+          <div class="card-title-ar">مُحَمَّدٌ رَّسُولُ اللَّهِ</div>
+          <p class="card-desc">Peygamberlerin sonuncusu, iki cihanın efendisi. M.S. 571'de Mekke'de doğdu; insanlığa son ve evrensel mesajı getirdi. Kur'ân-ı Kerim onun döneminde vahyedildi ve korundu.</p>
+          <div class="card-tags">
+            <span class="tag">Son Peygamber</span>
+            <span class="tag">Kur'an</span>
+            <span class="tag">Hicret</span>
+            <span class="tag">Miraç</span>
+          </div>
+        </div>
+        <div>
+          <div class="card-stats">
+            <div class="cstat"><span class="cstat-n">63</span><span class="cstat-l">Yaşı</span></div>
+            <div class="cstat"><span class="cstat-n">27+</span><span class="cstat-l">Savaş</span></div>
+            <div class="cstat"><span class="cstat-n">1.9B</span><span class="cstat-l">Ümmeti</span></div>
+          </div>
+          <span class="card-cta">Keşfet <span class="cta-arrow">→</span></span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Hz. İsa -->
+    <a href="https://okul6787-ui.github.io/Hz.isa/" class="prophet-card card-isa">
+      <div class="card-bg"></div>
+      <div class="card-num">٢</div>
+      <div class="card-inner">
+        <div class="card-header">
+          <span class="card-icon">✦</span>
+          <span class="card-eyebrow">Kelimetullah · Ruhullah</span>
+          <div class="card-name">Hz. İsa</div>
+          <div class="card-title-ar">عِيسَى ابْنُ مَرْيَمَ</div>
+          <p class="card-desc">Allah'ın kulu, Meryem'in oğlu, Mesih. Babasız doğdu, beşikte konuştu, mucizeleriyle İsrailoğullarına tebliğ etti. Öldürülmedi — diri olarak semaya yükseltildi.</p>
+          <div class="card-tags">
+            <span class="tag">Mesih</span>
+            <span class="tag">İncil</span>
+            <span class="tag">Mucizeler</span>
+            <span class="tag">Nüzul</span>
+          </div>
+        </div>
+        <div>
+          <div class="card-stats">
+            <div class="cstat"><span class="cstat-n">93</span><span class="cstat-l">Kur'an'da</span></div>
+            <div class="cstat"><span class="cstat-n">7+</span><span class="cstat-l">Mucize</span></div>
+            <div class="cstat"><span class="cstat-n">12</span><span class="cstat-l">Havari</span></div>
+          </div>
+          <span class="card-cta">Keşfet <span class="cta-arrow">→</span></span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Hz. Musa -->
+    <a href="https://okul6787-ui.github.io/Musa/" class="prophet-card card-musa">
+      <div class="card-bg"></div>
+      <div class="card-num">٣</div>
+      <div class="card-inner">
+        <div class="card-header">
+          <span class="card-icon">⚡</span>
+          <span class="card-eyebrow">Kelimullah · Allah'ın Konuştuğu</span>
+          <div class="card-name">Hz. Musa</div>
+          <div class="card-title-ar">مُوسَىٰ كَلِيمُ اللَّهِ</div>
+          <p class="card-desc">Firavun sarayında yetişti, kendi halkını esaretten kurtardı. On mucizeyle Mısır'ı dize getirdi; Kızıldeniz'i ikiye yardı. Kur'an'da en çok adı geçen peygamber.</p>
+          <div class="card-tags">
+            <span class="tag">Tevrat</span>
+            <span class="tag">Tur Dağı</span>
+            <span class="tag">10 Mucize</span>
+            <span class="tag">Firavun</span>
+          </div>
+        </div>
+        <div>
+          <div class="card-stats">
+            <div class="cstat"><span class="cstat-n">136</span><span class="cstat-l">Kur'an'da</span></div>
+            <div class="cstat"><span class="cstat-n">10</span><span class="cstat-l">Mucize</span></div>
+            <div class="cstat"><span class="cstat-n">40</span><span class="cstat-l">Çöl Yılı</span></div>
+          </div>
+          <span class="card-cta">Keşfet <span class="cta-arrow">→</span></span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Hz. Davud -->
+    <a href="https://okul6787-ui.github.io/Hz.davud-as-/" class="prophet-card card-davud">
+      <div class="card-bg"></div>
+      <div class="card-num">٤</div>
+      <div class="card-inner">
+        <div class="card-header">
+          <span class="card-icon">👑</span>
+          <span class="card-eyebrow">Peygamber · Hükümdar · Zebur Sahibi</span>
+          <div class="card-name">Hz. Davud</div>
+          <div class="card-title-ar">دَاوُودُ عَلَيْهِ السَّلَامُ</div>
+          <p class="card-desc">Genç çobanken devasa Câlût'u devirdi, kral oldu. Dört büyük semavî kitaptan biri olan Zebur kendisine vahyedildi. Dağlar ve kuşlar onunla birlikte Allah'ı tesbih etti.</p>
+          <div class="card-tags">
+            <span class="tag">Zebur</span>
+            <span class="tag">Hükümdar</span>
+            <span class="tag">Câlût</span>
+            <span class="tag">Demir</span>
+          </div>
+        </div>
+        <div>
+          <div class="card-stats">
+            <div class="cstat"><span class="cstat-n">40</span><span class="cstat-l">Hüküm Yılı</span></div>
+            <div class="cstat"><span class="cstat-n">150</span><span class="cstat-l">Zebur Mezmur</span></div>
+            <div class="cstat"><span class="cstat-n">∞</span><span class="cstat-l">Sesi</span></div>
+          </div>
+          <span class="card-cta">Keşfet <span class="cta-arrow">→</span></span>
+        </div>
+      </div>
+    </a>
+
+  </div>
+</div>
+
+<!-- ── ABOUT BAND ── -->
+<div class="about-band">
+  <h3>Bu Seri Hakkında</h3>
+  <div class="golden-line"></div>
+  <p>Bu ansiklopedi; Kur'ân-ı Kerîm, sahih hadisler ve İslam alimlerin
+  kaynakları esas alınarak hazırlanmıştır. Her peygamberin hayatı,
+  mucizeleri, ahlakı ve mirası ayrı ayrı işlenmektedir.</p>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="ft-ar">اللَّهُمَّ صَلِّ عَلَى جَمِيعِ الْأَنْبِيَاءِ وَالْمُرْسَلِينَ</div>
+  <p>"Allah'ım! Tüm peygamberlere ve elçilere salât eyle."</p>
+  <p style="margin-top:16px; font-size:0.75rem; opacity:0.4;">
+    Kur'ân-ı Kerîm · Sahîh-i Buhârî · Sahîh-i Müslim · Tefsir-i İbn Kesîr
+  </p>
+</footer>
+
+<script>
+// ── YILDIZLAR ──
+const canvas = document.getElementById('stars-canvas');
+const ctx = canvas.getContext('2d');
+
+function resize() { canvas.width = innerWidth; canvas.height = innerHeight; }
+resize(); window.addEventListener('resize', resize);
+
+const STARS = Array.from({length: 280}, () => ({
+  x: Math.random(),
+  y: Math.random(),
+  r: Math.random() * 1.2 + 0.1,
+  speed: Math.random() * 0.0004 + 0.0001,
+  phase: Math.random() * Math.PI * 2,
+  gold: Math.random() > 0.85,
+}));
+
+function drawStars(t) {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  STARS.forEach(s => {
+    const alpha = 0.08 + 0.55 * Math.abs(Math.sin(s.phase + t * s.speed * 1000));
+    ctx.beginPath();
+    ctx.arc(s.x * canvas.width, s.y * canvas.height, s.r, 0, Math.PI * 2);
+    ctx.fillStyle = s.gold
+      ? `rgba(201,168,76,${alpha})`
+      : `rgba(200,200,220,${alpha * 0.5})`;
+    ctx.fill();
+  });
+  requestAnimationFrame(drawStars);
+}
+requestAnimationFrame(drawStars);
+
+// ── SCROLL REVEAL ──
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) e.target.classList.add('visible');
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.prophet-card').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
